@@ -116,7 +116,7 @@ Published `config/alert.php` includes:
 | Key                     | Purpose                                                                                            |
 |-------------------------|----------------------------------------------------------------------------------------------------|
 | `Alerts`                | Map of alert type FQCN → `icon` and `css` strings for display in the UI                            |
-| `model.FQN`             | Notifiable model class used by `alert:send` and the livewire component                             |
+| `model.FQN`             | Notifiable model class used by `alert:send` and the livewire component. Null: the model of `config/auth.php`                         |
 | `model.search_property` | Column used when searching recipients in `alert:send`                                              |
 | `view_all_alerts_route` | Named route, path, or full URL for “View all alerts”; falls back to `route('alerts.index')` or `#` |
 

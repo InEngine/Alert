@@ -47,3 +47,13 @@ it('lists capabilities through the Modulus provider handshake', function () {
         ->and($provider->modulusCapabilities()['provides'])
         ->toContain('alerts.dispatch', 'alerts.livewire-bell', 'alerts.type:info');
 });
+
+it('takes the sign-in model of the host when no model is set', function () {
+    config(['alert.model.FQN' => null, 'auth.providers.users.model' => 'Example\\Member']);
+    (new AlertServiceProvider(app()))->register();
+    expect(config('alert.model.FQN'))->toBe('Example\\Member');
+
+    config(['alert.model.FQN' => 'Example\\Chosen']);
+    (new AlertServiceProvider(app()))->register();
+    expect(config('alert.model.FQN'))->toBe('Example\\Chosen');
+});

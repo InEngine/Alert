@@ -6,6 +6,8 @@ All notable changes to `Alert` will be documented in this file.
 
 ### Changed
 
+- `model.FQN` is null by default and means the model that people sign in with (`config/auth.php`), not `App\Models\User`
+
 - Dropdown: a solid panel with a title, a plain list and "View all alerts" at the bottom, instead of see-through cards. It fits phone screens
 - "Mark as read" is a quiet button and no longer looks like an error
 

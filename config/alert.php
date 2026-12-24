@@ -1,7 +1,5 @@
 <?php
 
-use App\Models\User;
-
 /**
  * alert
  * Registers alert notification classes, the notifiable model used by the send command, and the "view all alerts" link target.
@@ -43,7 +41,8 @@ return [
     ],
 
     'model' => [
-        'FQN' => User::class,
+        // Null: the model that people sign in with (config/auth.php).
+        'FQN' => null,
         'search_property' => 'username',
     ],
 
