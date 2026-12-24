@@ -52,6 +52,23 @@ source
 styles live in **`resources/css/alert.css`** as Tailwind `@layer components` rules. The package ships with a pre-built
 file at **`public/css/alert.css`** for apps that do not want to build the package locally.
 
+### Colors and shape
+
+Set CSS variables in your own stylesheet. What you leave out keeps its default, with a dark variant under `.dark`.
+
+```css
+:root {
+    --alert-surface: #fff;
+    --alert-hover: #f3f4f6;
+    --alert-text: #111827;
+    --alert-muted: #6b7280;
+    --alert-border: #e5e7eb;
+    --alert-accent: #1d4ed8;
+    --alert-radius: 0.5rem;
+    --alert-width: 24rem;
+}
+```
+
 ### Building CSS from this package
 
 After changing `resources/css/alert.css`, rebuild from the package root:
@@ -99,7 +116,7 @@ Published `config/alert.php` includes:
 | Key                     | Purpose                                                                                            |
 |-------------------------|----------------------------------------------------------------------------------------------------|
 | `Alerts`                | Map of alert type FQCN → `icon` and `css` strings for display in the UI                            |
-| `model.FQN`             | Notifiable model class used by `alert:send` and the livewire component                             |
+| `model.FQN`             | Notifiable model class used by `alert:send` and the livewire component. Null: the model of `config/auth.php`                         |
 | `model.search_property` | Column used when searching recipients in `alert:send`                                              |
 | `view_all_alerts_route` | Named route, path, or full URL for “View all alerts”; falls back to `route('alerts.index')` or `#` |
 

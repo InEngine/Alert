@@ -58,6 +58,18 @@ class AlertServiceProvider extends ModuleServiceProvider
     }
 
     /**
+     * Without a model of its own the host's sign-in model gets the alerts.
+     */
+    public function packageRegistered(): void
+    {
+        parent::packageRegistered();
+
+        if (config('alert.model.FQN') === null) {
+            config(['alert.model.FQN' => config('auth.providers.users.model')]);
+        }
+    }
+
+    /**
      * Registers the Livewire alert-bell when Livewire is present and the model supports alerts.
      */
     public function packageBooted(): void
