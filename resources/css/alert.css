@@ -14,123 +14,240 @@
 @source inline('text-emerald-100');
 @source inline('text-gray-700');
 
+/*
+ * Colors and shape. An app sets --alert-* on :root (or any parent) to match its own look, for example
+ * :root { --alert-surface: var(--color-surface); --alert-accent: var(--color-primary); }
+ */
+@layer base {
+    :root {
+        --alert-surface-default: #fff;
+        --alert-hover-default: #f9fafb;
+        --alert-text-default: #111827;
+        --alert-muted-default: #6b7280;
+        --alert-border-default: #e5e7eb;
+        --alert-accent-default: #1d4ed8;
+    }
+
+    .dark {
+        --alert-surface-default: #1f2937;
+        --alert-hover-default: #374151;
+        --alert-text-default: #f3f4f6;
+        --alert-muted-default: #9ca3af;
+        --alert-border-default: #374151;
+        --alert-accent-default: #93c5fd;
+    }
+}
+
 @layer components {
-    /* alert-bell */
     .alert-bell {
-        @apply relative inline-flex;
+        position: relative;
+        display: inline-flex;
     }
 
     .alert-bell__toggle {
-        @apply flex;
+        display: flex;
+        border-radius: 9999px;
+        cursor: pointer;
+    }
+
+    .alert-bell :is(a, button):focus-visible {
+        outline: 2px solid var(--alert-accent, var(--alert-accent-default));
+        outline-offset: 2px;
     }
 
     .alert-bell__bell {
-        @apply relative flex items-center justify-center rounded-full p-1;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        padding: 0.375rem;
+    }
+
+    .alert-bell__toggle:hover .alert-bell__bell {
+        background-color: var(--alert-hover, var(--alert-hover-default));
     }
 
     .alert-bell__svg {
-        @apply h-8 w-8;
+        width: var(--alert-bell-size, 1.75rem);
+        height: var(--alert-bell-size, 1.75rem);
     }
 
     .alert-bell__badge {
-        @apply absolute left-0 top-0 z-10 inline-flex min-h-6 min-w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full px-2 py-1 text-xs font-semibold leading-none;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        display: inline-flex;
+        min-width: 1.25rem;
+        height: 1.25rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        padding-inline: 0.3125rem;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
     }
 
-    /* alert-dropdown */
     .alert-dropdown {
-        @apply absolute -right-12 z-20 mt-2 flex max-h-[calc(100dvh-3rem)] flex-col overflow-hidden rounded-md bg-gray-100/10 shadow-lg;
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        z-index: 20;
+        display: flex;
+        width: var(--alert-width, 24rem);
+        max-width: calc(100vw - 2rem);
+        max-height: min(36rem, calc(100dvh - 6rem));
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--alert-border, var(--alert-border-default));
+        border-radius: var(--alert-radius, 0.5rem);
+        background-color: var(--alert-surface, var(--alert-surface-default));
+        color: var(--alert-text, var(--alert-text-default));
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    /* On a phone the bell is not at the edge, so the panel follows the screen and not the bell. */
+    @media (max-width: 30rem) {
+        .alert-dropdown {
+            position: fixed;
+            top: var(--alert-phone-top, 4rem);
+            right: 1rem;
+            left: 1rem;
+            width: auto;
+        }
     }
 
     .alert-dropdown__header {
-        @apply mb-4 flex flex-row items-center justify-between gap-2 rounded-t-md border-b border-gray-300 bg-gray-50 px-2 py-2 dark:border-gray-700 dark:bg-gray-800;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        border-bottom: 1px solid var(--alert-border, var(--alert-border-default));
+        padding: 0.75rem 1rem;
+    }
+
+    .alert-dropdown__title {
+        font-weight: 600;
+    }
+
+    .alert-dropdown__mark-all,
+    .alert-dropdown__view-all {
+        color: var(--alert-accent, var(--alert-accent-default));
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    :is(.alert-dropdown__mark-all, .alert-dropdown__view-all):hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
     }
 
     .alert-dropdown__view-all {
-        @apply inline-flex text-sm font-medium text-gray-700 hover:underline dark:text-gray-300;
-    }
-
-    .alert-dropdown__mark-all {
-        @apply inline-flex flex-nowrap justify-items-center justify-evenly gap-1.5 whitespace-nowrap text-sm font-medium text-gray-700 hover:underline dark:text-gray-300;
-    }
-
-    .alert-dropdown__mark-all-icon {
-        @apply ml-4 size-6;
-    }
-
-    .alert-dropdown__body {
-        @apply flex min-h-fit flex-1 flex-col justify-start bg-transparent;
+        display: block;
+        border-top: 1px solid var(--alert-border, var(--alert-border-default));
+        padding: 0.75rem 1rem;
+        text-align: center;
     }
 
     .alert-dropdown__list {
-        @apply flex max-h-screen min-h-0 w-full flex-1 flex-col gap-4 overflow-y-auto overscroll-contain pb-4;
+        min-height: 0;
+        flex: 1 1 auto;
+        overflow-y: auto;
+        overscroll-behavior: contain;
     }
 
     .alert-dropdown__empty {
-        @apply px-2 py-6 text-center text-sm text-gray-500 dark:text-gray-400;
+        padding: 2rem 1rem;
+        text-align: center;
+        color: var(--alert-muted, var(--alert-muted-default));
     }
 
-    /* alert-card */
     .alert-card {
-        @apply relative w-9/10 min-h-fit overflow-hidden rounded-lg bg-white p-2 shadow-md transition-shadow hover:shadow-lg  mx-auto;
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 0.75rem 0.5rem 0.75rem 1rem;
     }
 
-    .alert-card__stack {
-        @apply relative z-10 flex flex-col gap-2;
+    .alert-card + .alert-card {
+        border-top: 1px solid var(--alert-border, var(--alert-border-default));
     }
 
-    .alert-card__row {
-        @apply flex items-start justify-between gap-2;
-    }
-
-    .alert-card__main {
-        @apply flex min-w-0 flex-1 items-start gap-2;
-    }
-
-    .alert-card__main--linked {
-        @apply pointer-events-none;
+    .alert-card--linked:hover {
+        background-color: var(--alert-hover, var(--alert-hover-default));
     }
 
     .alert-card__icon {
-        @apply mt-0.5 inline-flex h-4 w-4 items-center justify-center text-blue-500 [&_svg]:h-full [&_svg]:w-full;
+        display: inline-flex;
+        width: 1.25rem;
+        height: 1.25rem;
+        flex-shrink: 0;
+        color: var(--alert-accent, var(--alert-accent-default));
+    }
+
+    .alert-card__icon svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .alert-card__main {
+        min-width: 0;
+        flex: 1;
+        overflow-wrap: anywhere;
     }
 
     .alert-card__title {
-        @apply min-w-0 text-sm font-semibold text-gray-900 dark:text-gray-100;
-    }
-
-    .alert-card__actions {
-        @apply relative flex items-center gap-2;
-    }
-
-    .alert-card__dismiss {
-        @apply z-30 inline-flex rounded-full p-0.5 text-white focus:outline-none;
-    }
-
-    .alert-card__dismiss-icon {
-        @apply h-5 w-5 bg-red-500 text-white rounded-full;
+        font-weight: 600;
     }
 
     .alert-card__body {
-        @apply text-sm text-gray-600 dark:text-gray-300;
-    }
-
-    .alert-card__body--linked {
-        @apply pointer-events-none;
-    }
-
-    .alert-card__meta {
-        @apply flex justify-end pb-2.5;
-    }
-
-    .alert-card__meta--linked {
-        @apply pointer-events-none;
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        color: var(--alert-muted, var(--alert-muted-default));
     }
 
     .alert-card__time {
-        @apply text-xs text-gray-400 dark:text-gray-500;
+        margin-top: 0.125rem;
+        font-size: 0.75rem;
+        line-height: 1rem;
+        color: var(--alert-muted, var(--alert-muted-default));
+    }
+
+    /* Above the link that covers the whole alert. */
+    .alert-card__dismiss {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        flex-shrink: 0;
+        border-radius: 0.375rem;
+        padding: 0.5rem;
+        color: var(--alert-muted, var(--alert-muted-default));
+        cursor: pointer;
+    }
+
+    .alert-card__dismiss:hover {
+        background-color: var(--alert-border, var(--alert-border-default));
+        color: var(--alert-text, var(--alert-text-default));
+    }
+
+    .alert-card__dismiss-icon {
+        width: 1rem;
+        height: 1rem;
     }
 
     .alert-card__overlay {
-        @apply absolute inset-0 z-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2;
+        position: absolute;
+        inset: 0;
+    }
+
+    .alert-bell .alert-card__overlay:focus-visible {
+        outline-offset: -2px;
     }
 }

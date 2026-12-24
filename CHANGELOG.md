@@ -4,7 +4,14 @@ All notable changes to `Alert` will be documented in this file.
 
 ## Unreleased
 
+### Changed
+
+- Dropdown: a solid panel with a title, a plain list and "View all alerts" at the bottom, instead of see-through cards. It fits phone screens
+- "Mark as read" is a quiet button and no longer looks like an error
+
 ### Added
+
+- Themes: set `--alert-surface`, `--alert-hover`, `--alert-text`, `--alert-muted`, `--alert-border`, `--alert-accent`, `--alert-radius`, `--alert-width`, `--alert-bell-size` and `--alert-phone-top` in CSS
 
 - Full Capability Registry descriptor (`description`, `binds`, `drivers`, typed `alerts.type:*` tokens) and Composer `provide` dual support (`inengine/cap-*`)
 
