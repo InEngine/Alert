@@ -24,8 +24,8 @@
         type="button"
         wire:click.stop="markAlertAsRead(@js($alert['id']))"
         class="alert-card__dismiss"
-        aria-label="Mark as read"
-        title="Mark as read"
+        aria-label="{{ __('Mark as read') }}"
+        title="{{ __('Mark as read') }}"
     >
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="alert-card__dismiss-icon" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
