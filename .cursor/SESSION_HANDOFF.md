@@ -19,6 +19,13 @@ Use this file so new chats pick up **package work**, **branch focus**, and **nex
 
 <!-- SESSION_LOG_START -->
 
+### 2026-12-24 — New dropdown and themes
+
+- **Branch:** `feat/theme` (from `dev`, not pushed).
+- **Done:** new dropdown and cards, `--alert-*` CSS variables. `resources/dist/css/alert.css` is a copy of the built `public/css/alert.css`.
+- **QA:** 27 tests, PHPStan and Pint pass. Checked in a host app.
+- **Next:** PR to `dev`, then a release.
+
 ### 2026-08-28 — Handoff seeded
 
 - **Done:** Cursor session handoff + always-apply rule added for multi-level platform continuity.

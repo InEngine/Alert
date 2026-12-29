@@ -3,7 +3,7 @@
         type="button"
         class="alert-bell__toggle"
         wire:click="toggleDropdown"
-        aria-label="Alerts"
+        aria-label="{{ __('Alerts') }}"
         aria-expanded="{{ $isOpen ? 'true' : 'false' }}"
     >
         <span class="alert-bell__bell {{ $bellBackgroundClasses }}">
